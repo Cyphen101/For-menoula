@@ -1,0 +1,1090 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Dearest Menoula ✨</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Dancing Script, and Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0c0714',
+            plum: '#1d102b',
+            blush: '#f7d6c4',
+            champagne: '#f3d59b',
+            rosegold: '#e8a598',
+            crimson: '#9e1b32',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Velvety Twilight Plum & Champagne Rose-Gold Theme */
+    :root {
+      --bg-deep: #0c0714;
+      --bg-plum: #1d102b;
+      --rosegold: #e8a598;
+      --champagne: #f7d6c4;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 18%, #261438 0%, #160c22 50%, #0c0714 100%);
+      color: #fdf6f5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Ambient Glowing Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      100% {
+        transform: translate3d(24px, -28px, 0) scale(1.1);
+      }
+    }
+
+    /* =========================================================================
+       FLAT, CLICK-SAFE ENVELOPE ARCHITECTURE (ZERO PRESERVE-3D POINTER TRAPS)
+       ========================================================================= */
+    .envelope-card {
+      position: relative;
+      width: min(92vw, 430px);
+      height: 280px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #271538 0%, #170c22 100%);
+      border-radius: 20px;
+      border: 1.5px solid rgba(232, 165, 152, 0.38);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(232, 165, 152, 0.18),
+        inset 0 1px 1px rgba(247, 214, 196, 0.15);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    @media (min-width: 640px) {
+      .envelope-card {
+        height: 300px;
+      }
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 32px 75px rgba(0, 0, 0, 0.78),
+        0 0 54px rgba(232, 165, 152, 0.28),
+        inset 0 1px 1px rgba(247, 214, 196, 0.25);
+    }
+
+    .envelope-card:active {
+      transform: scale(0.985);
+    }
+
+    /* All decorative inner layers strictly ignore pointer events so clicks hit #envelopeCard or #waxSeal */
+    .envelope-decorative {
+      pointer-events: none;
+    }
+
+    /* Inner Letter Sheet that slides upward on open */
+    .envelope-sheet {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 14px;
+      height: 80%;
+      background: linear-gradient(180deg, #fff9f7 0%, #fae7e3 100%);
+      border-radius: 14px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 22px;
+      z-index: 2;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .envelope-card.is-open .envelope-sheet {
+      transform: translateY(-110px);
+    }
+
+    /* Top Flap using simple 2D scaleY / rotateX without preserve-3d traps */
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #351d4b 0%, #221231 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform-origin: top center;
+      z-index: 5;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+    }
+
+    .envelope-card.is-open .envelope-top-flap {
+      transform: scaleY(-0.85);
+      opacity: 0.45;
+      z-index: 1;
+    }
+
+    /* Side & Bottom Pocket Folds */
+    .envelope-fold-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2e1942 0%, #1d0f2b 100%);
+      clip-path: polygon(0 0, 53% 52%, 0 100%);
+      z-index: 3;
+    }
+
+    .envelope-fold-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #2c173f 0%, #1b0e28 100%);
+      clip-path: polygon(100% 0, 47% 52%, 100% 100%);
+      z-index: 3;
+    }
+
+    .envelope-fold-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #211130 0%, #311b46 100%);
+      clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+      z-index: 4;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Interactive Wax Seal Button */
+    .wax-seal-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      width: 78px;
+      height: 78px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #d9435f 0%, #9e1b32 58%, #630c1c 100%);
+      border: 2.5px solid rgba(247, 214, 196, 0.82);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.7),
+        0 0 24px rgba(232, 165, 152, 0.6),
+        inset 0 2px 5px rgba(255, 225, 220, 0.45),
+        inset 0 -3px 6px rgba(55, 5, 15, 0.75);
+      z-index: 20;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+      animation: sealGlow 2.8s infinite ease-in-out;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -44%) scale(1.09);
+    }
+
+    .wax-seal-btn:active {
+      transform: translate(-50%, -44%) scale(0.94);
+    }
+
+    .envelope-card.is-open .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -44%) scale(1.35);
+      pointer-events: none;
+    }
+
+    @keyframes sealGlow {
+      0%, 100% {
+        box-shadow:
+          0 10px 26px rgba(0, 0, 0, 0.7),
+          0 0 18px rgba(232, 165, 152, 0.45),
+          inset 0 2px 5px rgba(255, 225, 220, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 10px 30px rgba(0, 0, 0, 0.75),
+          0 0 34px rgba(247, 214, 196, 0.75),
+          inset 0 2px 5px rgba(255, 225, 220, 0.55);
+      }
+    }
+
+    /* Glass-Parchment Letter Card */
+    .letter-card {
+      background: linear-gradient(
+        165deg,
+        rgba(38, 21, 54, 0.88) 0%,
+        rgba(22, 12, 34, 0.94) 55%,
+        rgba(33, 18, 47, 0.9) 100%
+      );
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(232, 165, 152, 0.3);
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.7),
+        0 0 50px rgba(232, 165, 152, 0.14),
+        inset 0 1px 0 rgba(247, 214, 196, 0.2);
+    }
+
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image: radial-gradient(rgba(247, 214, 196, 0.05) 1px, transparent 0);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    /* Starlight Love Charm Cards */
+    .charm-card {
+      background: rgba(39, 21, 56, 0.68);
+      border: 1px solid rgba(232, 165, 152, 0.26);
+      backdrop-filter: blur(12px);
+      transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .charm-card:hover {
+      border-color: rgba(247, 214, 196, 0.58);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(232, 165, 152, 0.2);
+    }
+
+    .charm-card.revealed {
+      background: linear-gradient(145deg, rgba(58, 29, 77, 0.88), rgba(34, 16, 48, 0.92));
+      border-color: rgba(232, 165, 152, 0.65);
+    }
+
+    /* Floating Ribbon Animation */
+    @keyframes floatRibbonUp {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.92);
+      }
+      15% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      85% {
+        opacity: 1;
+        transform: translateY(-42px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-66px) scale(0.96);
+      }
+    }
+
+    .floating-ribbon {
+      animation: floatRibbonUp 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Staggered Paragraph Reveal */
+    .reveal-line {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-rosegold/30 selection:text-blush relative">
+
+  <!-- Full-Screen Ambient Starlight & Heart Particle Canvas -->
+  <canvas id="ambientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Soft Candlelit Twilight Glows -->
+  <div class="ambient-orb w-72 h-72 sm:w-96 sm:h-96 bg-rosegold/25 -top-16 -left-16"></div>
+  <div class="ambient-orb w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-blush/20 bottom-10 -right-20" style="animation-delay: -5s;"></div>
+  <div class="ambient-orb w-64 h-64 bg-purple-700/25 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="animation-delay: -9s;"></div>
+
+  <!-- Top Floating Controls Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 py-3 sm:px-8 sm:py-5 pointer-events-none">
+    <!-- Subtle Romantic Pill -->
+    <div class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-plum/80 border border-rosegold/30 backdrop-blur-md text-xs sm:text-sm text-blush shadow-lg">
+      <span class="inline-block w-2 h-2 rounded-full bg-rosegold animate-ping"></span>
+      <span class="font-serif italic tracking-wide text-blush">Just For You, Menoula</span>
+    </div>
+
+    <!-- Web Audio Music-Box Melody Toggle -->
+    <button
+      id="musicToggleBtn"
+      type="button"
+      aria-label="Toggle romantic music-box melody"
+      class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-plum/85 hover:bg-plum border border-rosegold/40 hover:border-blush/70 text-blush text-xs sm:text-sm font-medium backdrop-blur-md shadow-lg transition-all active:scale-95 cursor-pointer"
+    >
+      <svg id="musicIconOff" class="w-4 h-4 text-rosegold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+      </svg>
+      <svg id="musicIconOn" class="w-4 h-4 text-rosegold hidden animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+      </svg>
+      <span id="musicLabel">Play Melody</span>
+    </button>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 pt-20 pb-16 sm:px-6">
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: INTERACTIVE WAX-SEALED ENVELOPE                   -->
+    <!-- ========================================================= -->
+    <section id="envelopeStage" class="w-full max-w-lg flex flex-col items-center text-center my-auto transition-all duration-700">
+      <p class="font-serif italic text-rosegold text-lg sm:text-xl mb-2 tracking-wide">
+        A little note for my favorite person...
+      </p>
+      <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-blush tracking-tight mb-8 drop-shadow">
+        For My Dearest <span class="text-rosegold italic">Menoula</span>
+      </h1>
+
+      <!-- Flat, Click-Safe Envelope Card -->
+      <div
+        id="envelopeCard"
+        role="button"
+        tabindex="0"
+        aria-label="Open love letter for Menoula"
+        class="envelope-card"
+      >
+        <!-- Decorative Peeking Sheet (pointer-events: none) -->
+        <div class="envelope-sheet envelope-decorative px-4">
+          <span class="text-[11px] uppercase tracking-[0.22em] text-crimson/75 font-semibold">Private Note</span>
+          <p class="font-script text-2xl text-crimson mt-1">My Sweet Menoula,</p>
+          <div class="w-16 h-0.5 bg-crimson/25 rounded-full mt-2"></div>
+        </div>
+
+        <!-- Decorative Folds (pointer-events: none) -->
+        <div class="envelope-fold-left envelope-decorative"></div>
+        <div class="envelope-fold-right envelope-decorative"></div>
+        <div class="envelope-fold-bottom envelope-decorative"></div>
+
+        <!-- Decorative Recipient Text (pointer-events: none) -->
+        <div class="envelope-decorative absolute bottom-5 inset-x-0 z-10 text-center px-4">
+          <p class="font-script text-2xl sm:text-3xl text-blush drop-shadow">
+            For Menoula &hearts;
+          </p>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-rosegold/80 mt-0.5">
+            With love, Sidali
+          </p>
+        </div>
+
+        <!-- Decorative Top Flap (pointer-events: none) -->
+        <div class="envelope-top-flap envelope-decorative"></div>
+
+        <!-- Direct Interactive Wax Seal Button -->
+        <button
+          id="waxSeal"
+          type="button"
+          aria-label="Break wax seal to open letter"
+          class="wax-seal-btn"
+        >
+          <span class="envelope-decorative font-serif font-bold text-blush text-base sm:text-lg tracking-wider leading-none">
+            M&amp;S
+          </span>
+          <span class="envelope-decorative text-[11px] text-blush/90 mt-0.5 leading-none">&hearts;</span>
+        </button>
+      </div>
+
+      <!-- Prompt Hint & Fallback Open Letter Button -->
+      <div class="mt-8 flex flex-col items-center gap-3">
+        <p class="text-sm text-blush/85 font-medium tracking-wide">
+          Tap the wax seal or anywhere on the envelope ✨
+        </p>
+
+        <button
+          id="fallbackOpenBtn"
+          type="button"
+          class="px-6 py-2.5 rounded-full bg-gradient-to-r from-rosegold/25 to-blush/20 hover:from-rosegold/35 hover:to-blush/30 border border-rosegold/45 text-blush text-xs sm:text-sm font-medium tracking-wider uppercase shadow-md transition-all active:scale-95 cursor-pointer"
+        >
+          Open Letter
+        </button>
+
+        <span class="text-xs text-blush/50">Tip: Tap anywhere in the night sky for sparkles</span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: UNFOLDED LOVE LETTER & INTERACTIVE ELEMENTS      -->
+    <!-- ========================================================= -->
+    <section id="letterStage" class="hidden opacity-0 w-full max-w-2xl mx-auto transition-all duration-700">
+
+      <!-- Main Love Letter Card -->
+      <article class="letter-card relative rounded-3xl p-6 sm:p-11 md:p-12 overflow-hidden">
+        <!-- Header Bar inside Letter -->
+        <div class="flex items-center justify-between text-rosegold/80 text-xs sm:text-sm mb-6 pb-4 border-b border-rosegold/20">
+          <span class="inline-flex items-center gap-2 font-serif italic text-base text-blush">
+            <span>✦</span> My Favorite Person <span class="text-rosegold">&hearts;</span>
+          </span>
+          <button
+            id="recloseBtn"
+            type="button"
+            class="text-xs text-blush/70 hover:text-rosegold underline underline-offset-4 transition-colors cursor-pointer"
+          >
+            Fold envelope
+          </button>
+        </div>
+
+        <!-- Salutation -->
+        <header class="mb-6 reveal-line">
+          <p class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold mb-1.5">
+            From My Heart To Yours
+          </p>
+          <h2 class="font-script text-4xl sm:text-5xl text-blush leading-tight">
+            My dearest Menoula,
+          </h2>
+        </header>
+
+        <!-- Heartfelt Body Paragraphs -->
+        <div class="space-y-5 font-serif text-lg sm:text-[1.24rem] leading-relaxed text-blush/95">
+          <p class="reveal-line">
+            I’m still smiling thinking about last night. Every single moment we spent together felt so genuinely wonderful, warm, and full of magic.
+          </p>
+
+          <p class="reveal-line">
+            Being around you is truly my favorite place to be. The way you laugh, the softness in your eyes, and the effortless connection between us make everything around me feel brighter and infinitely better just because you are you.
+          </p>
+
+          <p class="reveal-line">
+            What I adore most about us, <span class="text-rosegold italic font-semibold">Menoula</span>, is how natural and deeply special every second feels when we’re side by side. Time seems to slow down, and nothing else matters except the happiness of sharing that space with you.
+          </p>
+
+          <p class="reveal-line">
+            Thank you for filling my heart with so much joy, affection, and light. I cherish every memory we build together, and I’m already counting down the moments until I get to see that beautiful smile again.
+          </p>
+        </div>
+
+        <!-- Handwritten Sign-off -->
+        <footer class="mt-9 pt-6 border-t border-rosegold/20 flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal-line">
+          <div>
+            <p class="font-serif italic text-blush/80 text-base sm:text-lg">
+              Forever &amp; always yours,
+            </p>
+            <p class="font-script text-4xl sm:text-5xl text-rosegold mt-1 drop-shadow">
+              Sidali
+            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rosegold/15 border border-rosegold/35 text-xs text-blush self-start sm:self-end">
+            <span>✨</span>
+            <span>Endlessly grateful for you</span>
+          </div>
+        </footer>
+      </article>
+
+      <!-- ========================================================= -->
+      <!-- INTERACTIVE ELEMENT: 3 TAP-TO-REVEAL LOVE CHARMS          -->
+      <!-- ========================================================= -->
+      <div class="mt-8 reveal-line">
+        <div class="text-center mb-4">
+          <h3 class="font-serif text-2xl sm:text-3xl text-blush">
+            Three Little Love Charms
+          </h3>
+          <p class="text-xs sm:text-sm text-blush/75 mt-1">
+            Tap each glowing charm to unlock a thought about you &amp; last night
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+          <!-- Charm 1 -->
+          <button
+            type="button"
+            data-charm="0"
+            class="charm-card rounded-2xl p-5 text-left flex flex-col justify-between min-h-[148px] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-rosegold/50"
+          >
+            <div class="flex items-center justify-between w-full">
+              <span class="w-9 h-9 rounded-full bg-rosegold/15 border border-rosegold/35 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                🌙
+              </span>
+              <span class="charm-badge text-[11px] uppercase tracking-widest text-rosegold font-medium">
+                Tap to reveal
+              </span>
+            </div>
+            <div class="mt-4">
+              <p class="charm-front font-serif italic text-lg text-blush/90">
+                Being by your side...
+              </p>
+              <p class="charm-back hidden font-serif text-base sm:text-[1.05rem] leading-snug text-blush">
+                “Being with you makes everything in the world feel effortlessly right.”
+              </p>
+            </div>
+          </button>
+
+          <!-- Charm 2 -->
+          <button
+            type="button"
+            data-charm="1"
+            class="charm-card rounded-2xl p-5 text-left flex flex-col justify-between min-h-[148px] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-rosegold/50"
+          >
+            <div class="flex items-center justify-between w-full">
+              <span class="w-9 h-9 rounded-full bg-blush/15 border border-blush/35 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                ✨
+              </span>
+              <span class="charm-badge text-[11px] uppercase tracking-widest text-rosegold font-medium">
+                Tap to reveal
+              </span>
+            </div>
+            <div class="mt-4">
+              <p class="charm-front font-serif italic text-lg text-blush/90">
+                Your smile &amp; warmth...
+              </p>
+              <p class="charm-back hidden font-serif text-base sm:text-[1.05rem] leading-snug text-blush">
+                “You light up every room and my whole heart just by being yourself, Menoula.”
+              </p>
+            </div>
+          </button>
+
+          <!-- Charm 3 -->
+          <button
+            type="button"
+            data-charm="2"
+            class="charm-card rounded-2xl p-5 text-left flex flex-col justify-between min-h-[148px] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-rosegold/50"
+          >
+            <div class="flex items-center justify-between w-full">
+              <span class="w-9 h-9 rounded-full bg-rosegold/15 border border-rosegold/35 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                🕯️
+              </span>
+              <span class="charm-badge text-[11px] uppercase tracking-widest text-rosegold font-medium">
+                Tap to reveal
+              </span>
+            </div>
+            <div class="mt-4">
+              <p class="charm-front font-serif italic text-lg text-blush/90">
+                Last night’s magic...
+              </p>
+              <p class="charm-back hidden font-serif text-base sm:text-[1.05rem] leading-snug text-blush">
+                “Every minute with you turns into a memory I want to replay forever.”
+              </p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- INTERACTIVE ELEMENT: LOVE & AFFECTION METER FINALE        -->
+      <!-- ========================================================= -->
+      <div class="mt-8 letter-card relative rounded-3xl p-6 sm:p-8 text-center reveal-line overflow-hidden">
+        <!-- Floating Ribbon Spawn Container -->
+        <div id="ribbonContainer" class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden z-20"></div>
+
+        <p class="font-serif italic text-xl sm:text-2xl text-blush mb-2">
+          Already missing your smile?
+        </p>
+        <p class="text-xs sm:text-sm text-blush/75 max-w-md mx-auto mb-6">
+          Every tap sends love straight back to Sidali and fills our affection meter.
+        </p>
+
+        <!-- Love & Affection Meter -->
+        <div class="max-w-sm mx-auto mb-6">
+          <div class="flex items-center justify-between text-xs text-blush mb-1.5 font-medium">
+            <span>Love &amp; Affection Meter</span>
+            <span id="hugStatusText">Pure Magic (35%)</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-midnight/85 border border-rosegold/30 overflow-hidden p-0.5">
+            <div
+              id="hugMeterBar"
+              class="h-full rounded-full bg-gradient-to-r from-rosegold via-rose-400 to-blush transition-all duration-500"
+              style="width: 35%;"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Interactive Send Love Back Button -->
+        <button
+          id="sendHugBtn"
+          type="button"
+          class="relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-rosegold via-rose-400 to-blush text-midnight font-semibold text-sm sm:text-base shadow-[0_10px_30px_rgba(232,165,152,0.4)] hover:shadow-[0_14px_38px_rgba(247,214,196,0.55)] hover:scale-[1.03] active:scale-95 transition-all cursor-pointer"
+        >
+          <span>Send Love Back</span>
+          <span class="text-lg">✨</span>
+        </button>
+
+        <!-- Counter & Sweet Reaction -->
+        <div class="mt-4 min-h-[2.5rem] flex flex-col items-center justify-center">
+          <p class="text-xs sm:text-sm font-medium text-blush/90">
+            Love sent to Sidali: <span id="hugCount" class="font-bold text-rosegold">0</span>
+          </p>
+          <p id="hugReactionMsg" class="font-serif italic text-base text-blush/90 mt-1 transition-opacity duration-300">
+            Tap above to send a little love back, Menoula...
+          </p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. AMBIENT STARLIGHT & FLOATING HEART PARTICLE CANVAS
+     * =========================================================================
+     */
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let burstParticles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class AmbientParticle {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(initial = false) {
+        this.x = Math.random() * width;
+        this.y = initial ? Math.random() * height : height + 20;
+        this.size = Math.random() * 2.6 + 1;
+        this.speedY = -(Math.random() * 0.45 + 0.15);
+        this.speedX = (Math.random() - 0.5) * 0.25;
+        this.opacity = Math.random() * 0.65 + 0.2;
+        this.twinkleSpeed = Math.random() * 0.02 + 0.008;
+        this.twinklePhase = Math.random() * Math.PI * 2;
+        this.isHeart = Math.random() < 0.24;
+        this.color = Math.random() < 0.5 ? '#e8a598' : '#f7d6c4';
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.twinklePhase += this.twinkleSpeed;
+        if (this.y < -25 || this.x < -25 || this.x > width + 25) {
+          this.reset(false);
+        }
+      }
+
+      draw() {
+        const alpha = Math.max(0.1, Math.min(0.95, this.opacity + Math.sin(this.twinklePhase) * 0.25));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = this.color;
+
+        if (this.isHeart) {
+          drawMiniHeart(ctx, this.x, this.y, this.size * 2.2);
+        } else {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    class BurstParticle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 4.2 + 1.4;
+        this.vx = Math.cos(angle) * velocity;
+        this.vy = Math.sin(angle) * velocity - 1.2;
+        this.life = 1;
+        this.decay = Math.random() * 0.022 + 0.015;
+        this.size = Math.random() * 5 + 3.5;
+        this.isHeart = Math.random() < 0.65;
+        this.color = ['#e8a598', '#f7d6c4', '#ff758f'][Math.floor(Math.random() * 3)];
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.06;
+        this.life -= this.decay;
+      }
+
+      draw() {
+        if (this.life <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.life);
+        ctx.fillStyle = this.color;
+        if (this.isHeart) {
+          drawMiniHeart(ctx, this.x, this.y, this.size);
+        } else {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawMiniHeart(context, x, y, size) {
+      context.beginPath();
+      const topCurveHeight = size * 0.3;
+      context.moveTo(x, y + topCurveHeight);
+      context.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+      context.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.35, x, y + size);
+      context.bezierCurveTo(x, y + (size + topCurveHeight) / 1.35, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+      context.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+      context.closePath();
+      context.fill();
+    }
+
+    function spawnBurst(x, y, count = 16) {
+      for (let i = 0; i < count; i++) {
+        burstParticles.push(new BurstParticle(x, y));
+      }
+    }
+
+    const initialCount = window.innerWidth < 640 ? 38 : 65;
+    for (let i = 0; i < initialCount; i++) {
+      particles.push(new AmbientParticle());
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+      }
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        burstParticles[i].update();
+        burstParticles[i].draw();
+        if (burstParticles[i].life <= 0) {
+          burstParticles.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    // Tap anywhere in background sky for heart/sparkle burst
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || e.target.closest('#envelopeCard')) return;
+      spawnBurst(e.clientX, e.clientY, 10);
+    });
+
+    /**
+     * =========================================================================
+     * 2. ROCK-SOLID ENVELOPE OPEN & CLOSE INTERACTION
+     * =========================================================================
+     */
+    const envelopeStage = document.getElementById('envelopeStage');
+    const letterStage = document.getElementById('letterStage');
+    const envelopeCard = document.getElementById('envelopeCard');
+    const waxSeal = document.getElementById('waxSeal');
+    const fallbackOpenBtn = document.getElementById('fallbackOpenBtn');
+    const recloseBtn = document.getElementById('recloseBtn');
+
+    let isEnvelopeOpened = false;
+
+    function triggerOpenEnvelope(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (isEnvelopeOpened) return;
+      isEnvelopeOpened = true;
+
+      // Visual envelope open state
+      envelopeCard.classList.add('is-open');
+
+      // Burst hearts from the envelope center
+      const rect = envelopeCard.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 32);
+
+      // Gentle chime sound
+      playChimeNote(523.25, 0.85, 0.06);
+      setTimeout(() => playChimeNote(659.25, 1.0, 0.06), 140);
+
+      // Transition smoothly into the unfolded letter view
+      setTimeout(() => {
+        envelopeStage.style.opacity = '0';
+        envelopeStage.style.transform = 'translateY(-18px) scale(0.97)';
+
+        setTimeout(() => {
+          envelopeStage.classList.add('hidden');
+          letterStage.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          requestAnimationFrame(() => {
+            letterStage.style.opacity = '1';
+            const lines = letterStage.querySelectorAll('.reveal-line');
+            lines.forEach((line, idx) => {
+              setTimeout(() => {
+                line.classList.add('visible');
+              }, idx * 140);
+            });
+          });
+        }, 380);
+      }, 620);
+    }
+
+    function triggerCloseEnvelope(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      isEnvelopeOpened = false;
+      letterStage.style.opacity = '0';
+
+      setTimeout(() => {
+        letterStage.classList.add('hidden');
+        letterStage.querySelectorAll('.reveal-line').forEach((line) => line.classList.remove('visible'));
+
+        envelopeCard.classList.remove('is-open');
+        envelopeStage.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        requestAnimationFrame(() => {
+          envelopeStage.style.opacity = '1';
+          envelopeStage.style.transform = 'translateY(0) scale(1)';
+        });
+      }, 360);
+    }
+
+    // Direct click & pointerup bindings on #waxSeal, #envelopeCard, and #fallbackOpenBtn
+    ['click', 'pointerup'].forEach((evtName) => {
+      waxSeal.addEventListener(evtName, triggerOpenEnvelope);
+      envelopeCard.addEventListener(evtName, triggerOpenEnvelope);
+      fallbackOpenBtn.addEventListener(evtName, triggerOpenEnvelope);
+    });
+
+    envelopeCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        triggerOpenEnvelope(e);
+      }
+    });
+
+    recloseBtn.addEventListener('click', triggerCloseEnvelope);
+
+    /**
+     * =========================================================================
+     * 3. INTERACTIVE TAP-TO-REVEAL LOVE CHARMS
+     * =========================================================================
+     */
+    const charmCards = document.querySelectorAll('.charm-card');
+    const CHARM_NOTES = [440.0, 523.25, 659.25];
+
+    charmCards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const front = card.querySelector('.charm-front');
+        const back = card.querySelector('.charm-back');
+        const badge = card.querySelector('.charm-badge');
+        const isRevealed = card.classList.contains('revealed');
+
+        if (!isRevealed) {
+          card.classList.add('revealed');
+          front.classList.add('hidden');
+          back.classList.remove('hidden');
+          badge.textContent = 'Unlocked ✨';
+
+          const rect = card.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+          playChimeNote(CHARM_NOTES[idx % CHARM_NOTES.length], 0.75, 0.055);
+        } else {
+          card.classList.remove('revealed');
+          back.classList.add('hidden');
+          front.classList.remove('hidden');
+          badge.textContent = 'Tap to reveal';
+        }
+      });
+    });
+
+    /**
+     * =========================================================================
+     * 4. LOVE & AFFECTION METER + FLOATING RIBBON MESSAGES
+     * =========================================================================
+     */
+    const sendHugBtn = document.getElementById('sendHugBtn');
+    const hugCountEl = document.getElementById('hugCount');
+    const hugReactionMsg = document.getElementById('hugReactionMsg');
+    const hugMeterBar = document.getElementById('hugMeterBar');
+    const hugStatusText = document.getElementById('hugStatusText');
+    const ribbonContainer = document.getElementById('ribbonContainer');
+
+    let hugCount = 0;
+
+    const HUG_RESPONSES = [
+      'Love received! Sidali is smiling from ear to ear 🥰',
+      'So much warmth... being with you always feels like magic ✨',
+      'Extra sweet embrace delivered straight to Menoula 💞',
+      'Affection levels off the charts! One more? 🌙',
+      'You are officially Sidali’s favorite person forever ❤️',
+      'Unlimited joy & love unlocked for Menoula 🕯️',
+    ];
+
+    const RIBBON_TEXTS = [
+      'I adore you, Menoula ✨',
+      'You’re my favorite place 🌙',
+      'Forever yours, Sidali ❤️',
+      'Last night was pure magic 💫',
+      'Sending warm hugs & love 🥰',
+    ];
+
+    function spawnFloatingRibbon() {
+      const el = document.createElement('div');
+      const randomX = (Math.random() - 0.5) * 140;
+      el.className =
+        'floating-ribbon absolute px-4 py-1.5 rounded-full bg-plum/95 border border-rosegold/55 text-blush font-serif italic text-sm sm:text-base shadow-xl whitespace-nowrap';
+      el.style.transform = `translateX(${randomX}px)`;
+      el.textContent = RIBBON_TEXTS[Math.floor(Math.random() * RIBBON_TEXTS.length)];
+      ribbonContainer.appendChild(el);
+      setTimeout(() => el.remove(), 2650);
+    }
+
+    sendHugBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hugCount++;
+      hugCountEl.textContent = hugCount;
+
+      const percent = Math.min(100, 35 + hugCount * 13);
+      hugMeterBar.style.width = `${percent}%`;
+      hugStatusText.textContent =
+        percent >= 100 ? 'Overflowing With Love (100% ✨)' : `Pure Magic (${percent}%)`;
+
+      const msgIndex = (hugCount - 1) % HUG_RESPONSES.length;
+      hugReactionMsg.textContent = HUG_RESPONSES[msgIndex];
+
+      spawnFloatingRibbon();
+      const rect = sendHugBtn.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+      playChimeNote(587.33 + (hugCount % 4) * 65, 0.55, 0.055);
+    });
+
+    /**
+     * =========================================================================
+     * 5. WEB AUDIO API MUSIC-BOX MELODY TOGGLE
+     * =========================================================================
+     */
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicIconOff = document.getElementById('musicIconOff');
+    const musicIconOn = document.getElementById('musicIconOn');
+    const musicLabel = document.getElementById('musicLabel');
+
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let melodyTimer = null;
+    let noteStep = 0;
+
+    const LULLABY_NOTES = [
+      349.23, 440.0, 523.25, 659.25, 587.33, 523.25,
+      329.63, 440.0, 523.25, 659.25, 523.25, 440.0,
+      293.66, 349.23, 440.0, 587.33, 523.25, 440.0,
+      349.23, 440.0, 523.25, 698.46, 659.25, 523.25,
+    ];
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playChimeNote(freq, duration = 1.4, volume = 0.045) {
+      ensureAudioContext();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function startLullaby() {
+      ensureAudioContext();
+      isPlayingMusic = true;
+      musicIconOff.classList.add('hidden');
+      musicIconOn.classList.remove('hidden');
+      musicLabel.textContent = 'Pause Melody';
+
+      const playNext = () => {
+        if (!isPlayingMusic) return;
+        const freq = LULLABY_NOTES[noteStep % LULLABY_NOTES.length];
+        playChimeNote(freq, 1.6, 0.045);
+        noteStep++;
+      };
+
+      playNext();
+      melodyTimer = setInterval(playNext, 680);
+    }
+
+    function stopLullaby() {
+      isPlayingMusic = false;
+      clearInterval(melodyTimer);
+      melodyTimer = null;
+      musicIconOn.classList.add('hidden');
+      musicIconOff.classList.remove('hidden');
+      musicLabel.textContent = 'Play Melody';
+    }
+
+    musicToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isPlayingMusic) {
+        stopLullaby();
+      } else {
+        startLullaby();
+      }
+    });
+  </script>
+</body>
+</html>
+```
